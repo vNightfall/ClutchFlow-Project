@@ -1,0 +1,304 @@
+/* Login and Register Form Layout Fixes */
+/* Enhanced styling for better user experience */
+
+/* Ensure both forms have proper spacing */
+.login-page__inner .row {
+    margin-bottom: 40px;
+}
+
+.login-page__inner .row:last-child {
+    margin-bottom: 0;
+}
+
+.login-page__wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.login-page__wrap__header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-page__wrap__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111117;
+    margin-bottom: 8px;
+}
+
+.login-page__wrap__subtitle {
+    font-size: 14px;
+    color: #6D7076;
+    margin: 0;
+}
+
+.login-page__form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Form Labels */
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111117;
+    margin-bottom: 8px;
+}
+
+.form-label .text-danger {
+    color: #dc3545;
+}
+
+/* Input Box with Icons */
+.login-page__form-input-box {
+    flex-shrink: 0;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.login-page__form-input-box input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid #E6E6E6;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #111117;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.login-page__form-input-box input:focus {
+    outline: none;
+    border-color: #FF6B35;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.login-page__form-input-box input::placeholder {
+    color: #9CA3AF;
+    font-size: 14px;
+}
+
+.form-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6D7076;
+    font-size: 14px;
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.login-page__form-input-box input:focus + .form-icon {
+    color: #FF6B35;
+}
+
+/* Password Requirements */
+.password-requirements {
+    margin-top: 8px;
+}
+
+.password-requirements ul {
+    list-style: none;
+    margin: 5px 0 0 0;
+    padding: 0;
+}
+
+.password-requirements ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 4px;
+}
+
+.password-requirements ul li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #6D7076;
+}
+
+/* Message containers - prevent layout breaking */
+#loginMessage,
+#registerMessage {
+    flex-shrink: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Password help container */
+#passwordHelp {
+    flex-shrink: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.login-page__checked-box {
+    flex-shrink: 0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.login-page__checked-box label {
+    font-size: 13px;
+    color: #6D7076;
+    cursor: pointer;
+    margin: 0;
+}
+
+.login-page__checked-box label a {
+    color: #FF6B35;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.login-page__checked-box label a:hover {
+    color: #e55a2b;
+    text-decoration: underline;
+}
+
+.login-page__form-forgot-password__item {
+    font-size: 13px;
+    color: #FF6B35;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.login-page__form-forgot-password__item:hover {
+    color: #e55a2b;
+    text-decoration: underline;
+}
+
+/* Button box at bottom */
+.login-page__form-btn-box {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.login-page__form-btn-box button {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.login-page__form-btn-box button i {
+    transition: transform 0.3s ease;
+}
+
+.login-page__form-btn-box button:hover i {
+    transform: translateX(5px);
+}
+
+.form__border {
+    margin: 30px 0;
+    border-top: 1px solid #E6E6E6;
+}
+
+.login-page__register-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-page__register-link p {
+    font-size: 14px;
+    color: #6D7076;
+    margin: 0;
+}
+
+.login-page__register-link a {
+    color: #FF6B35;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-page__register-link a:hover {
+    color: #e55a2b;
+    text-decoration: underline;
+}
+
+/* Row spacing for register form */
+.login-page__form .row {
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.login-page__form .row > [class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Spacing between forms */
+.login-page__inner .row + .row {
+    margin-top: 50px;
+}
+
+/* Mobile responsiveness - remove flex on small screens */
+@media (max-width: 991px) {
+    .login-page__wrap {
+        height: auto;
+        display: block;
+        padding: 30px 20px;
+        margin-bottom: 30px;
+    }
+    
+    .login-page__form {
+        height: auto;
+        display: block;
+    }
+    
+    .login-page__form-btn-box {
+        margin-top: 0;
+    }
+    
+    .login-page__wrap__title {
+        font-size: 24px;
+    }
+    
+    .login-page__checked-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .login-page__inner .row + .row {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 575px) {
+    .login-page__wrap {
+        padding: 25px 15px;
+    }
+    
+    .login-page__form-input-box input {
+        padding: 10px 12px 10px 40px;
+        font-size: 13px;
+    }
+    
+    .form-icon {
+        left: 12px;
+        font-size: 13px;
+    }
+}
+
