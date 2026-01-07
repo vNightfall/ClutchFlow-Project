@@ -92,66 +92,10 @@
 
 
                             <li> <a href="about.html">About</a> </li>
-                            <li class="dropdown"><a href="#">Pages</a>
-                                <ul class="sub-menu">
-                                    <li><a href="team.html">Instructor</a></li>
-                                    <li><a href="team-carousel.html">Instructor Carousel</a></li>
-                                    <li><a href="team-details.html">Instructor Details</a></li>
-                                    <li><a href="pricing.html">Pricing</a></li>
-                                    <li><a href="pricing-carousel.html">Pricing Carousel</a></li>
-                                    <li><a href="gallery.html">Gallery</a> </li>
-                                    <li><a href="gallery-grid.html">Gallery Grid</a></li>
-                                    <li><a href="gallery-filter.html">Gallery filter</a></li>
-                                    <li><a href="gallery-carousel.html">Gallery Carousel</a></li>
-                                    <li><a href="faq.html">FAQs</a></li>
-                                    <li><a href="login.html">Login</a></li>
-                                    <li><a href="404.html">404 Error</a></li>
-                                </ul>
-                            </li>
+                            <li><a href="login.html">Login</a></li>
                             <li class="dropdown"><a href="#">Courses</a>
                                 <ul>
                                     <li><a href="course.html">Courses</a></li>
-                                    <li><a href="course-carousel.html">Courses Carousel</a></li>
-                                    <li><a href="course-details.html">Courses Details</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown"><a href="#">Services</a>
-                                <ul>
-                                    <li><a href="services-grid.html">Services</a></li>
-                                    <li><a href="services-carousel.html">Services Carousel</a></li>
-                                    <li><a href="service-d-safety.html">Safety Instruction</a></li>
-                                    <li><a href="service-d-driving.html">Road Safety Guide</a></li>
-                                    <li><a href="service-d-guideline.html">Road Guidelines</a></li>
-                                    <li><a href="service-d-insurance.html">Driver Insurance</a></li>
-                                    <li><a href="service-d-motorcycle.html">Motorcycle Training</a></li>
-                                    <li><a href="service-d-road.html">Driving License</a></li>
-                                </ul>
-                            </li>
-                            
-                           <li class="dropdown"><a href="#">Blog</a>
-                                <ul class="sub-menu">
-                                    <li class="dropdown"> <a href="#">Blog grid</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-grid.html">No sidebar</a></li>
-                                            <li><a href="blog-grid-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-grid-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="blog-carousel.html">Blog carousel</a></li>
-                                    <li class="dropdown"> <a href="#">Blog list</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-list.html">No sidebar</a></li>
-                                            <li><a href="blog-list-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-list-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown"> <a href="#">Blog details</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-details.html">No sidebar</a></li>
-                                            <li><a href="blog-details-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-details-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
                                 </ul>
                             </li>
                             <li>
@@ -242,71 +186,7 @@
                                         </button>
                                     </div>
                                 </form>
-                                <div class="form__border"></div>
-                                <div class="login-page__register-link">
-                                    <p>Don't have an account? <a href="javascript:void(0);" onclick="scrollToRegister()">Create one now</a></p>
-                                </div>
                             </div><!-- login-form -->
-                        </div>
-                    </div>
-                    
-                    <div class="row" id="registerSection" style="display: none;">
-                        <div class="col-lg-8 col-xl-6 mx-auto wow fadeInUp animated" data-wow-delay="400ms">
-                            <div class="login-page__wrap register-page__wrap" id="register">
-                                <div class="login-page__wrap__header">
-                                    <h3 class="login-page__wrap__title">Create Account</h3>
-                                    <p class="login-page__wrap__subtitle">Join ClutchFlow and start your driving journey</p>
-                                </div>
-                                <form class="login-page__form" id="registerForm">
-                                    <div id="registerMessage" style="display: none; margin-bottom: 15px; padding: 12px 15px; border-radius: 5px; font-size: 14px; line-height: 1.5; word-wrap: break-word; max-width: 100%;"></div>
-                                    <div class="login-page__form-input-box">
-                                        <label for="registerEmail" class="form-label">Email Address <span class="text-danger">*</span></label>
-                                        <input type="email" name="email" id="registerEmail" placeholder="your.email@example.com" required>
-                                        <i class="fas fa-envelope form-icon"></i>
-                                    </div>
-                                    <div class="login-page__form-input-box">
-                                        <label for="registerFullName" class="form-label">Full Name</label>
-                                        <input type="text" name="full_name" id="registerFullName" placeholder="John Doe">
-                                        <i class="fas fa-id-card form-icon"></i>
-                                    </div>
-                                    <div class="login-page__form-input-box">
-                                        <label for="registerPassword" class="form-label">Password <span class="text-danger">*</span></label>
-                                        <input type="password" name="password" id="registerPassword" placeholder="Create a strong password" required>
-                                        <i class="fas fa-lock form-icon"></i>
-                                        <div id="passwordHelp" style="display: none; margin-top: 8px; padding: 0 5px; font-size: 11px; line-height: 1.4; min-height: 0; word-wrap: break-word;"></div>
-                                        <div class="password-requirements">
-                                            <small style="display: block; margin-top: 8px; color: #6c757d; font-size: 12px; line-height: 1.6;">
-                                                <i class="fas fa-info-circle me-1"></i>Password requirements:
-                                            </small>
-                                            <ul style="margin: 5px 0 0 20px; padding: 0; color: #6c757d; font-size: 11px; line-height: 1.8;">
-                                                <li>At least 6 characters long</li>
-                                                <li>One uppercase letter (A-Z)</li>
-                                                <li>One special character (!@#$%^&*...)</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="login-page__form-input-box">
-                                        <label for="registerConfirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
-                                        <input type="password" name="confirm_password" id="registerConfirmPassword" placeholder="Confirm your password" required>
-                                        <i class="fas fa-lock form-icon"></i>
-                                        <div id="confirmPasswordHelp" style="display: none; margin-top: 8px; padding: 0 5px; font-size: 11px; line-height: 1.4; min-height: 0; word-wrap: break-word;"></div>
-                                    </div>
-                                    <div class="login-page__checked-box">
-                                        <input type="checkbox" name="accept-policy" id="accept-policy" required>
-                                        <label for="accept-policy"><span></span>I agree to the <a href="#" style="color: #FF6B35;">Terms & Conditions</a> and <a href="#" style="color: #FF6B35;">Privacy Policy</a></label>
-                                    </div>
-                                    <div class="login-page__form-btn-box">
-                                        <button type="submit" class="ClutchFlow-btn ClutchFlow-btn--base2">
-                                            <span>Create Account</span>
-                                            <i class="fas fa-user-plus ms-2"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                                <div class="form__border"></div>
-                                <div class="login-page__register-link">
-                                    <p>Already have an account? <a href="javascript:void(0);" onclick="scrollToLogin()">Sign in here</a></p>
-                                </div>
-                            </div><!-- register-form -->
                         </div>
                     </div>
                 </div>
@@ -379,9 +259,9 @@
                                 <div class="footer-widget--links">
                                     <ul class="list-unstyled footer-widget__links">
                                         <li><a href="course.html">Top Courses</a></li>
-                                        <li><a href="service-d-road.html">Driving License</a></li>
+                                        <li><a href="#">Driving License</a></li>
                                         <li><a href="team.html">Our Instructors</a></li>
-                                        <li><a href="blog-grid.html">Latest News</a></li>
+                                        <li><a href="#">Latest News</a></li>
                                         <li><a href="contact.html">Contact</a></li>
                                     </ul><!-- /.list-unstyled footer-widget__links -->
                                 </div><!-- /.footer-widget -->
@@ -393,7 +273,7 @@
                                 <div class="footer-widget--links footer-widget--links2">
                                     <ul class="list-unstyled footer-widget__links">
                                         <li><a href="about.html">About</a></li>
-                                        <li><a href="blog-details.html">Upcoming Events</a></li>
+                                        <li><a href="#">Upcoming Events</a></li>
                                         <li><a href="faq.html">FAQs</a></li>
                                         <li><a href="team.html">Insurance</a></li>
                                     </ul><!-- /.list-unstyled footer-widget__links -->
@@ -559,43 +439,6 @@
     <!-- Authentication JS -->
     <script src="assets/js/clutchflow-auth.js"></script>
     
-    <!-- Smooth scroll functions -->
-    <script>
-        function scrollToRegister() {
-            var registerSection = document.getElementById('registerSection');
-            if (registerSection) {
-                // Show the register form
-                registerSection.style.display = 'block';
-                // Scroll to it smoothly
-                setTimeout(function() {
-                    registerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    // Focus on first input
-                setTimeout(function() {
-                    var emailInput = document.getElementById('registerEmail');
-                    if (emailInput) emailInput.focus();
-                }, 300);
-                }, 50);
-            }
-        }
-        
-        function scrollToLogin() {
-            var loginSection = document.querySelector('.login-page__wrap');
-            var registerSection = document.getElementById('registerSection');
-            if (loginSection) {
-                // Hide the register form
-                if (registerSection) {
-                    registerSection.style.display = 'none';
-                }
-                // Scroll to login
-                loginSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                // Focus on first input
-                setTimeout(function() {
-                    var usernameInput = document.getElementById('loginUsername');
-                    if (usernameInput) usernameInput.focus();
-                }, 300);
-            }
-        }
-    </script>
     
     <!-- Fallback to hide preloader if main JS fails -->
     <script>

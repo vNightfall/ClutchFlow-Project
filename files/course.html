@@ -90,66 +90,10 @@
 
 
                             <li> <a href="about.html">About</a> </li>
-                            <li class="dropdown"><a href="#">Pages</a>
-                                <ul class="sub-menu">
-                                    <li><a href="team.html">Instructor</a></li>
-                                    <li><a href="team-carousel.html">Instructor Carousel</a></li>
-                                    <li><a href="team-details.html">Instructor Details</a></li>
-                                    <li><a href="pricing.html">Pricing</a></li>
-                                    <li><a href="pricing-carousel.html">Pricing Carousel</a></li>
-                                    <li><a href="gallery.html">Gallery</a> </li>
-                                    <li><a href="gallery-grid.html">Gallery Grid</a></li>
-                                    <li><a href="gallery-filter.html">Gallery filter</a></li>
-                                    <li><a href="gallery-carousel.html">Gallery Carousel</a></li>
-                                    <li><a href="faq.html">FAQs</a></li>
-                                    <li><a href="login.html">Login</a></li>
-                                    <li><a href="404.html">404 Error</a></li>
-                                </ul>
-                            </li>
+                            <li><a href="login.html">Login</a></li>
                             <li class="dropdown"><a href="#">Courses</a>
                                 <ul>
                                     <li><a href="course.html">Courses</a></li>
-                                    <li><a href="course-carousel.html">Courses Carousel</a></li>
-                                    <li><a href="course-details.html">Courses Details</a></li>
-                                </ul>
-                            </li>
-                            <li class="dropdown"><a href="#">Services</a>
-                                <ul>
-                                    <li><a href="services-grid.html">Services</a></li>
-                                    <li><a href="services-carousel.html">Services Carousel</a></li>
-                                    <li><a href="service-d-safety.html">Safety Instruction</a></li>
-                                    <li><a href="service-d-driving.html">Road Safety Guide</a></li>
-                                    <li><a href="service-d-guideline.html">Road Guidelines</a></li>
-                                    <li><a href="service-d-insurance.html">Driver Insurance</a></li>
-                                    <li><a href="service-d-motorcycle.html">Motorcycle Training</a></li>
-                                    <li><a href="service-d-road.html">Driving License</a></li>
-                                </ul>
-                            </li>
-                            
-                           <li class="dropdown"><a href="#">Blog</a>
-                                <ul class="sub-menu">
-                                    <li class="dropdown"> <a href="#">Blog grid</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-grid.html">No sidebar</a></li>
-                                            <li><a href="blog-grid-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-grid-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="blog-carousel.html">Blog carousel</a></li>
-                                    <li class="dropdown"> <a href="#">Blog list</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-list.html">No sidebar</a></li>
-                                            <li><a href="blog-list-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-list-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
-                                    <li class="dropdown"> <a href="#">Blog details</a>
-                                        <ul class="sub-menu">
-                                            <li><a href="blog-details.html">No sidebar</a></li>
-                                            <li><a href="blog-details-left.html">Left sidebar</a></li>
-                                            <li><a href="blog-details-right.html">Right sidebar</a></li>
-                                        </ul>
-                                    </li>
                                 </ul>
                             </li>
                             <li>
@@ -205,204 +149,54 @@
 
         <section class="course-two course-two--page">
             <div class="container">
-                <div class="row gutter-y-30">
+                <!-- Driving School Filter -->
+                <div class="row mb-4">
                     <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-1.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$40</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
+                        <div class="course-filter-box" style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                            <label for="drivingSchoolFilter" class="form-label" style="font-weight: 600; margin-bottom: 10px; color: #111117;">
+                                <i class="fas fa-school me-2" style="color: #FF6B35;"></i>Select Driving School
+                            </label>
+                            <select name="driving_school_id" id="drivingSchoolFilter" class="form-control" style="padding: 12px; border: 2px solid #E6E6E6; border-radius: 5px; font-size: 14px;">
+                            </select>
+                            <small class="form-text text-muted" style="display: block; margin-top: 8px; font-size: 12px;">
+                                Choose a driving school to see available courses
+                            </small>
+                            <div id="cartActions" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #E6E6E6;">
+                                <div class="d-flex align-items-center justify-content-between" style="gap: 10px;">
+                                    <div id="cartSummary" style="font-size: 13px; color: #6c757d;">Enrollment: <span id="cartCount">0</span> course(s)</div>
+                                    <div class="d-flex" style="gap: 8px;">
+                                        <button type="button" id="checkDetailsBtn" class="btn btn-sm btn-outline-secondary" style="padding: 8px 14px; font-weight: 600;">Check Details</button>
+                                        <button type="button" id="checkoutBtn" class="btn btn-sm btn-primary" style="background: #FF6B35; border: none; padding: 8px 14px; font-weight: 600;">Checkout</button>
                                     </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Standard Driving Course</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-2.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
                                 </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-2.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$60</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
-                                    </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Highway Driving Lesson</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-1.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
-                                </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-3.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$30</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
-                                    </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Complete Driving Course</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-3.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
-                                </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-4.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$70</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
-                                    </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Automatic Car Packages</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-2.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
-                                </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-5.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$40</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
-                                    </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Road Test Packages</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-1.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
-                                </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="course-card wow fadeInUp" data-wow-duration='1500ms' data-wow-delay='00ms'>
-                            <a href="course-details.html" class="course-card__image">
-                                <img src="assets/images/gallery/course-1-6.jpg" alt="@@name">
-                            </a><!-- /.team-card__image -->
-                            <div class="course-card__content">
-                                <div class="course-card__thumbnail">
-                                    <a class="course-card__session"> <i class="icon-training"></i> <span>16 Hours Session</span></a> <!-- ./course-card__session -->
-                                    <div class="course-card__meta"><!-- ./course-card__meta -->
-                                        <h4 class="course-card__meta-price">$80</h4>
-                                        <span class="course-card__meta-class">PER PERSON</span>
-                                    </div>
-                                    <h3 class="course-card__title"><a href="course-details.html">Defensive Driving Course</a></h3><!-- /.course-card__title -->
-                                    <p class="course-card__designation">There are many variations of passages of Lorem Ipsum aagtilable</p><!-- /.course-card__designation -->
-
-                                </div><!-- /.course-card__hover -->
-
-                                <div class="course-card__bottom">
-                                    <div class="course-card__author">
-                                        <div class="course-card__author-image">
-                                            <img src="assets/images/gallery/author-c-1-3.jpg" alt="course-card__author-image">
-                                        </div>
-                                        <div class="course-card__author-content">
-                                            <h5 class="course-card__author-name"><a href="blog-details.html">Guy Hawkins</a></h5>
-                                            <p class="course-card__author-designation">Instructor</p>
-                                        </div>
-                                    </div>
-                                    <a href="course-details.html" class="course-card__bottom-btns"><i class="icon-arrow"></i></a>
-                                </div>
-                            </div><!-- /.course-card__content -->
-                        </div><!-- /.course-card -->
-                    </div><!-- /.col-md-6 col-lg-4 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Message -->
+                <div id="coursesLoading" class="text-center" style="display: none; padding: 40px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #FF6B35;"></i>
+                    <p style="margin-top: 15px; color: #6c757d;">Loading courses...</p>
+                </div>
+                
+                <!-- No Courses Message -->
+                <div id="noCoursesMessage" class="text-center" style="display: none; padding: 40px;">
+                    <i class="fas fa-inbox" style="font-size: 48px; color: #ccc; margin-bottom: 15px;"></i>
+                    <h4 style="color: #6c757d; margin-bottom: 10px;">No Courses Available</h4>
+                    <p style="color: #999;">Please select a driving school to view available courses.</p>
+                </div>
+                
+                <!-- Initial Message -->
+                <div id="initialMessage" class="text-center" style="padding: 40px;">
+                    <i class="fas fa-school" style="font-size: 48px; color: #FF6B35; margin-bottom: 15px;"></i>
+                    <h4 style="color: #111117; margin-bottom: 10px;">Select a Driving School</h4>
+                    <p style="color: #6c757d;">Please select a driving school from the dropdown above to view available courses.</p>
+                </div>
+                
+                <!-- Courses Container -->
+                <div class="row gutter-y-30" id="coursesContainer">
+                    <!-- Courses will be loaded dynamically here -->
 
                 </div><!-- /.row -->
             </div><!-- /.container -->
@@ -650,6 +444,440 @@
 
     <!-- template js -->
     <script src="assets/js/clutchflow.js"></script>
+    <script src="assets/js/clutchflow-auth.js"></script>
+    
+    <!-- Course Filtering Script -->
+    <script>
+    (function ($) {
+        "use strict";
+        
+        var allCourses = [];
+        var cart = [];
+        var selectedSchoolId = 0;
+        var selectedSchoolName = '';
+        var selectedSchoolInfo = null;
+        
+        // Load driving schools into dropdown
+        function loadDrivingSchools() {
+            $.ajax({
+                url: 'assets/inc/get_driving_schools.php',
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success && response.schools) {
+                        var $dropdown = $('#drivingSchoolFilter');
+                        // Clear any existing options
+                        $dropdown.html('');
+                        // Add placeholder option
+                        $dropdown.append($('<option>', {
+                            value: '0',
+                            text: '-- Select Driving School --'
+                        }));
+                        // Add driving schools from database
+                        response.schools.forEach(function(school) {
+                            $dropdown.append($('<option>', {
+                                value: school.id,
+                                text: school.name,
+                                'data-address': school.address || '',
+                                'data-phone': school.phone || '',
+                                'data-email': school.email || ''
+                            }));
+                        });
+                    }
+                },
+                error: function() {
+                    console.error('Failed to load driving schools');
+                }
+            });
+        }
+        
+        // Load courses
+        function loadCourses(drivingSchoolId) {
+            $('#coursesLoading').show();
+            $('#noCoursesMessage').hide();
+            $('#initialMessage').hide();
+            $('#coursesContainer').html('');
+            
+            var url = 'assets/inc/get_courses_by_school.php';
+            if (drivingSchoolId > 0) {
+                url += '?driving_school_id=' + drivingSchoolId;
+            }
+            
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    $('#coursesLoading').hide();
+                    
+                    if (response.success && response.courses && response.courses.length > 0) {
+                        allCourses = response.courses;
+                        displayCourses(response.courses);
+                    } else {
+                        $('#noCoursesMessage').show();
+                    }
+                },
+                error: function() {
+                    $('#coursesLoading').hide();
+                    $('#noCoursesMessage').show();
+                    console.error('Failed to load courses');
+                }
+            });
+        }
+        
+        // Display courses
+        function displayCourses(courses) {
+            var container = $('#coursesContainer');
+            container.html('');
+            
+            courses.forEach(function(course, index) {
+                var courseHtml = '<div class="col-md-6 col-lg-4">' +
+                    '<div class="course-card wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="' + (index * 100) + 'ms">' +
+                    '<div class="course-card__image" style="cursor:pointer;" data-course-id="' + course.id + '">' +
+                    '<img src="' + (course.image || 'assets/images/gallery/course-1-1.jpg') + '" alt="' + course.name + '">' +
+                    '</div>' +
+                    '<div class="course-card__content">' +
+                    '<div class="course-card__thumbnail">' +
+                    '<a class="course-card__session"><i class="icon-training"></i> <span>' + (course.session_hours || '16 Hours Session') + '</span></a>' +
+                    '<div class="course-card__meta">' +
+                    '<h4 class="course-card__meta-price">' + (parseFloat(course.price) > 0 ? '₱' + parseFloat(course.price).toFixed(0) : 'Free') + '</h4>' +
+                    '<span class="course-card__meta-class">' + (parseFloat(course.price) > 0 ? 'PER PERSON' : '') + '</span>' +
+                    '</div>' +
+                    '<h3 class="course-card__title"><a href="course-details.html?course_id=' + course.id + '">' + course.name + '</a></h3>' +
+                    '<p class="course-card__designation">' + (course.description || 'There are many variations of passages of Lorem Ipsum available') + '</p>' +
+                    '</div>' +
+                    '<div class="course-card__bottom">' +
+                    '<div class="course-card__author">' +
+                    '<div class="course-card__author-image">' +
+                    '<img src="' + (course.instructor_image || 'assets/images/gallery/author-c-1-2.jpg') + '" alt="course-card__author-image">' +
+                    '</div>' +
+                    '<div class="course-card__author-content">' +
+                    '<h5 class="course-card__author-name">' + (course.instructor_name || 'Guy Hawkins') + '</h5>' +
+                    '<p class="course-card__author-designation">Instructor</p>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="d-flex justify-content-between align-items-center" style="gap: 8px;">' +
+                    '<button class="btn btn-sm btn-outline-secondary view-details" data-course-id="' + course.id + '">Details</button>' +
+                    '<button class="btn btn-sm btn-primary add-to-cart" style="background:#FF6B35;border:none;" data-course-id="' + course.id + '">Enroll Now</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+                
+                container.append(courseHtml);
+            });
+            
+            // Reinitialize WOW animations if needed
+            if (typeof WOW !== 'undefined') {
+                new WOW().init();
+            }
+        }
+        
+        // Handle driving school filter change
+        $('#drivingSchoolFilter').on('change', function() {
+            var schoolId = $(this).val();
+            var $selectedOption = $('#drivingSchoolFilter option:selected');
+            
+            if (schoolId > 0) {
+                selectedSchoolId = parseInt(schoolId);
+                selectedSchoolName = $selectedOption.text();
+                
+                // Store school info
+                selectedSchoolInfo = {
+                    id: selectedSchoolId,
+                    name: selectedSchoolName,
+                    address: $selectedOption.data('address') || '',
+                    phone: $selectedOption.data('phone') || '',
+                    email: $selectedOption.data('email') || ''
+                };
+                
+                loadCourses(selectedSchoolId);
+            } else {
+                selectedSchoolId = 0;
+                selectedSchoolName = '';
+                selectedSchoolInfo = null;
+                // Clear courses if no school selected
+                $('#coursesContainer').html('');
+                $('#noCoursesMessage').hide();
+                $('#coursesLoading').hide();
+                $('#initialMessage').show();
+                cart = [];
+                updateCartUI();
+            }
+        });
+        
+        // Event delegation for details and add to cart
+        $('#coursesContainer').on('click', '.view-details, .course-card__image', function() {
+            var courseId = $(this).data('course-id');
+            var course = allCourses.find(function(c) { return c.id == courseId; });
+            if (!course) return;
+            $('#courseDetailsTitle').text(course.name);
+            $('#courseDetailsDescription').text(course.description || '');
+            $('#courseDetailsSession').text(course.session_hours || '');
+            $('#courseDetailsPrice').text(parseFloat(course.price) > 0 ? '₱' + parseFloat(course.price).toFixed(2) : 'Free');
+            $('#courseDetailsSchool').text(selectedSchoolName || course.school_name || '');
+            $('#courseDetailsImage').attr('src', course.image || 'assets/images/gallery/course-1-1.jpg');
+            $('#detailsAddToCart').data('course-id', courseId);
+            var modal = new bootstrap.Modal(document.getElementById('courseDetailsModal'));
+            modal.show();
+        });
+        
+        $('#coursesContainer').on('click', '.add-to-cart', function(e) {
+            e.preventDefault();
+            var courseId = $(this).data('course-id');
+            var course = allCourses.find(function(c) { return c.id == courseId; });
+            if (!course) return;
+            
+            addCourseToCart(courseId);
+            
+            // Show notification with Check Details button
+            showAddToCartNotification(course);
+        });
+        
+        $('#detailsAddToCart').on('click', function() {
+            var courseId = $(this).data('course-id');
+            addCourseToCart(courseId);
+            var modal = bootstrap.Modal.getInstance(document.getElementById('courseDetailsModal'));
+            if (modal) modal.hide();
+        });
+        
+        $('#checkDetailsBtn').on('click', function() {
+            showCartDetails();
+        });
+        
+        $('#checkoutBtn').on('click', function() {
+            if (cart.length === 0) {
+                alert('Your enrollment list is empty. Please enroll in courses first.');
+                return;
+            }
+            renderCheckout();
+            var modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+            modal.show();
+        });
+        
+        $('#cartDetailsCheckout').on('click', function() {
+            var modal = bootstrap.Modal.getInstance(document.getElementById('cartDetailsModal'));
+            if (modal) modal.hide();
+            setTimeout(function() {
+                renderCheckout();
+                var checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+                checkoutModal.show();
+            }, 300);
+        });
+        
+        // Attach click handler for Confirm & Thank You button
+        $(document).on('click', '#confirmCheckout', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Confirm & Thank You clicked');
+            
+            if (cart.length === 0) {
+                alert('Your enrollment list is empty.');
+                return;
+            }
+            
+            // Persist selections for registration page
+            sessionStorage.setItem('checkoutCart', JSON.stringify(cart));
+            sessionStorage.setItem('checkoutSchool', JSON.stringify(selectedSchoolInfo || {}));
+            
+            console.log('Cart saved to sessionStorage:', cart);
+            console.log('School saved to sessionStorage:', selectedSchoolInfo);
+            
+            // Close checkout modal
+            var checkoutEl = document.getElementById('checkoutModal');
+            var checkoutModal = bootstrap.Modal.getInstance(checkoutEl);
+            
+            if (checkoutModal) {
+                checkoutModal.hide();
+            }
+            
+            // Wait for modal to fully hide, then show registration modal
+            setTimeout(function() {
+                // Remove any leftover backdrops
+                $('.modal-backdrop').remove();
+                
+                // Set iframe source
+                var frame = $('#registrationFrame');
+                if (frame.length) {
+                    frame.attr('src', 'registration.html');
+                    console.log('Registration iframe src set');
+                } else {
+                    console.error('Registration iframe not found!');
+                }
+                
+                // Show registration modal
+                var regModalEl = document.getElementById('registrationModal');
+                if (regModalEl) {
+                    var regModal = bootstrap.Modal.getOrCreateInstance(regModalEl);
+                    regModal.show();
+                    console.log('Registration modal shown');
+                } else {
+                    console.error('Registration modal element not found!');
+                    // Fallback: redirect to registration page
+                    window.location.href = 'registration.html';
+                }
+            }, 500);
+        });
+        
+        function addCourseToCart(courseId) {
+            var course = allCourses.find(function(c) { return c.id == courseId; });
+            if (!course) return;
+            
+            // Check if course already in cart
+            var exists = cart.find(function(item) { return item.id == courseId; });
+            if (exists) {
+                return; // Already in cart
+            }
+            
+            cart.push({
+                id: course.id,
+                name: course.name,
+                price: course.price,
+                description: course.description,
+                session_hours: course.session_hours,
+                image: course.image,
+                instructor_name: course.instructor_name,
+                instructor_image: course.instructor_image,
+                school: selectedSchoolName || course.school_name || ''
+            });
+            updateCartUI();
+        }
+        
+        function updateCartUI() {
+            $('#cartCount').text(cart.length);
+            if (cart.length > 0) {
+                $('#cartActions').show();
+            } else {
+                $('#cartActions').hide();
+            }
+        }
+        
+        function showAddToCartNotification(course) {
+            // Create or update notification
+            var $notification = $('#addToCartNotification');
+            if ($notification.length === 0) {
+                $notification = $('<div id="addToCartNotification" style="position: fixed; top: 20px; right: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 9999; max-width: 350px; animation: slideIn 0.3s ease;">' +
+                    '<div class="d-flex align-items-center mb-3">' +
+                    '<i class="fas fa-check-circle" style="color: #28a745; font-size: 24px; margin-right: 10px;"></i>' +
+                    '<strong style="color: #111117;">Enrolled!</strong>' +
+                    '</div>' +
+                    '<p style="margin: 0 0 15px 0; color: #6c757d; font-size: 14px;">' + course.name + ' has been added to your enrollment list.</p>' +
+                    '<div class="d-flex" style="gap: 8px;">' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="notificationCheckDetails" style="flex: 1;">Check Details</button>' +
+                    '<button type="button" class="btn btn-sm btn-secondary" id="notificationClose" style="background: #6c757d; border: none;">Close</button>' +
+                    '</div>' +
+                    '</div>');
+                $('body').append($notification);
+                
+                $('#notificationClose').on('click', function() {
+                    $notification.fadeOut(300, function() { $(this).remove(); });
+                });
+                
+                $('#notificationCheckDetails').on('click', function() {
+                    $notification.fadeOut(300, function() { $(this).remove(); });
+                    showCartDetails();
+                });
+            } else {
+                $notification.find('p').text(course.name + ' has been added to your enrollment list.');
+                $notification.show();
+            }
+            
+            // Auto-hide after 5 seconds
+            setTimeout(function() {
+                $notification.fadeOut(300, function() { $(this).remove(); });
+            }, 5000);
+        }
+        
+        function showCartDetails() {
+            if (cart.length === 0) {
+                alert('Your enrollment list is empty.');
+                return;
+            }
+            
+            var html = '<div class="cart-details">';
+            html += '<h5 class="mb-3">Enrollment List (' + cart.length + ' course' + (cart.length > 1 ? 's' : '') + ')</h5>';
+            cart.forEach(function(item, index) {
+                html += '<div class="cart-item mb-3" style="border-bottom: 1px solid #E6E6E6; padding-bottom: 15px;">';
+                html += '<h6 style="color: #111117; margin-bottom: 8px;">' + (index + 1) + '. ' + item.name + '</h6>';
+                html += '<p style="font-size: 13px; color: #6c757d; margin: 5px 0;">' + (item.description ? item.description.substring(0, 100) + '...' : '') + '</p>';
+                html += '<div class="d-flex justify-content-between align-items-center">';
+                html += '<span style="font-size: 12px; color: #6c757d;">Session: ' + (item.session_hours || 'N/A') + '</span>';
+                html += '<strong style="color: #FF6B35;">' + (parseFloat(item.price) > 0 ? '₱' + parseFloat(item.price).toFixed(2) : 'Free') + '</strong>';
+                html += '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+            
+            $('#cartDetailsContent').html(html);
+            var modal = new bootstrap.Modal(document.getElementById('cartDetailsModal'));
+            modal.show();
+        }
+        
+        function renderCheckout() {
+            if (cart.length === 0) {
+                $('#checkoutEmpty').show();
+                $('#checkoutCourses').html('');
+                $('#checkoutSchool').html('');
+                return;
+            }
+            $('#checkoutEmpty').hide();
+            
+            // Display driving school information prominently
+            var schoolInfoHtml = '';
+            if (selectedSchoolInfo) {
+                schoolInfoHtml = '<div class="alert alert-info" style="background: #e7f3ff; border-left: 4px solid #2196F3; padding: 20px; margin-bottom: 25px;">' +
+                    '<h5 style="color: #0c5460; margin-bottom: 15px;"><i class="fas fa-school me-2"></i>Selected Driving School</h5>' +
+                    '<div style="color: #0c5460;">' +
+                    '<p style="margin: 8px 0;"><strong>Name:</strong> ' + selectedSchoolInfo.name + '</p>';
+                if (selectedSchoolInfo.address) {
+                    schoolInfoHtml += '<p style="margin: 8px 0;"><strong>Address:</strong> ' + selectedSchoolInfo.address + '</p>';
+                }
+                if (selectedSchoolInfo.phone) {
+                    schoolInfoHtml += '<p style="margin: 8px 0;"><strong>Phone:</strong> ' + selectedSchoolInfo.phone + '</p>';
+                }
+                if (selectedSchoolInfo.email) {
+                    schoolInfoHtml += '<p style="margin: 8px 0;"><strong>Email:</strong> ' + selectedSchoolInfo.email + '</p>';
+                }
+                schoolInfoHtml += '</div></div>';
+            } else if (selectedSchoolName) {
+                schoolInfoHtml = '<div class="alert alert-info" style="background: #e7f3ff; border-left: 4px solid #2196F3; padding: 20px; margin-bottom: 25px;">' +
+                    '<h5 style="color: #0c5460; margin-bottom: 15px;"><i class="fas fa-school me-2"></i>Selected Driving School</h5>' +
+                    '<p style="color: #0c5460; margin: 0;"><strong>Name:</strong> ' + selectedSchoolName + '</p>' +
+                    '</div>';
+            }
+            $('#checkoutSchool').html(schoolInfoHtml);
+            
+            // Display courses
+            var html = '<h5 class="mb-3">Selected Courses</h5>';
+            html += '<table class="table table-striped"><thead><tr><th>Course Name</th><th>Session</th><th>Price</th></tr></thead><tbody>';
+            var total = 0;
+            cart.forEach(function(item) {
+                html += '<tr>';
+                html += '<td><strong>' + item.name + '</strong></td>';
+                html += '<td>' + (item.session_hours || 'N/A') + '</td>';
+                html += '<td>' + (parseFloat(item.price) > 0 ? '₱' + parseFloat(item.price).toFixed(2) : 'Free') + '</td>';
+                html += '</tr>';
+                total += parseFloat(item.price);
+            });
+            html += '</tbody><tfoot><tr style="background: #f8f9fa;"><td colspan="2"><strong>Total:</strong></td><td><strong style="color: #FF6B35; font-size: 18px;">' + (total > 0 ? '₱' + total.toFixed(2) : 'Free') + '</strong></td></tr></tfoot></table>';
+            $('#checkoutCourses').html(html);
+        }
+        
+        // Initialize on page load
+        $(document).ready(function() {
+            loadDrivingSchools();
+            // Don't load courses until a school is selected
+            // loadCourses(0); // Removed - courses will load when school is selected
+            
+            // Debug: Test if button exists
+            console.log('Page loaded. confirmCheckout button exists:', $('#confirmCheckout').length > 0);
+            console.log('Registration modal exists:', $('#registrationModal').length > 0);
+        });
+        
+    })(jQuery);
+    </script>
     
     <!-- Fallback to hide preloader if main JS fails -->
     <script>
@@ -671,6 +899,106 @@
             }
         }, 3000);
     </script>
+
+    <!-- Details Modal -->
+    <div class="modal fade" id="courseDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="courseDetailsTitle">Course Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img id="courseDetailsImage" src="" alt="Course" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-7">
+                            <p id="courseDetailsDescription"></p>
+                            <p><strong>Session:</strong> <span id="courseDetailsSession"></span></p>
+                            <p><strong>Price:</strong> <span id="courseDetailsPrice"></span></p>
+                            <p><strong>School:</strong> <span id="courseDetailsSchool"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="detailsAddToCart" style="background:#FF6B35;border:none;">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Details Modal -->
+    <div class="modal fade" id="cartDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-clipboard-list me-2"></i>Enrollment Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartDetailsContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="cartDetailsCheckout" style="background: #FF6B35; border: none;">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background: #FF6B35; color: white;">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Checkout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 30px;">
+                    <div id="checkoutSchool"></div>
+                    <div id="checkoutCourses"></div>
+                    <div id="checkoutEmpty" class="text-center text-muted">Your enrollment list is empty.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" id="confirmCheckout" style="background: #28a745; border: none; padding: 10px 20px; font-weight: 600;">Confirm & Thank You</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Registration Modal -->
+    <div class="modal fade" id="registrationModal" tabindex="-1" aria-labelledby="registrationModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 95%; width: 95%; max-height: 95vh;">
+            <div class="modal-content" style="height: 90vh; max-height: 90vh;">
+                <div class="modal-header" style="background: #FF6B35; color: white;">
+                    <h5 class="modal-title" id="registrationModalLabel"><i class="fas fa-clipboard-list me-2"></i>Registration</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" style="height: calc(90vh - 120px); overflow: hidden;">
+                    <iframe id="registrationFrame" src="" style="width: 100%; height: 100%; border: none;" title="Registration Form" allowfullscreen></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
 </body>
 
 </html>

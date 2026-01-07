@@ -407,5 +407,49 @@
     });
   };
 
+  // Load driving schools and populate dropdown
+  window.loadDrivingSchools = function(dropdownSelector) {
+    $.ajax({
+      url: 'assets/inc/get_driving_schools.php',
+      type: 'GET',
+      dataType: 'json',
+      success: function(response) {
+        if (response.success && response.schools) {
+          var $dropdown = $(dropdownSelector);
+          if ($dropdown.length) {
+            // Clear existing options except the first one
+            $dropdown.find('option:not(:first)').remove();
+            
+            // Add driving schools
+            response.schools.forEach(function(school) {
+              $dropdown.append($('<option>', {
+                value: school.id,
+                text: school.name
+              }));
+            });
+            
+            // Refresh bootstrap-select if it's being used
+            if ($dropdown.hasClass('selectpicker')) {
+              $dropdown.selectpicker('refresh');
+            }
+          }
+        }
+      },
+      error: function() {
+        console.error('Failed to load driving schools');
+      }
+    });
+  };
+
+  // Auto-load driving schools on page load if dropdown exists
+  $(document).ready(function() {
+    if ($('#drivingSchoolSelect, #driving_school_id, select[name="driving_school_id"]').length) {
+      var selector = $('#drivingSchoolSelect').length ? '#drivingSchoolSelect' : 
+                     $('#driving_school_id').length ? '#driving_school_id' : 
+                     'select[name="driving_school_id"]';
+      window.loadDrivingSchools(selector);
+    }
+  });
+
 })(jQuery);
 

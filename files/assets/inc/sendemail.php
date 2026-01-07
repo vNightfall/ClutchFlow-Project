@@ -1,8 +1,8 @@
 <?php
 
 // Define some constants
-define( "RECIPIENT_NAME", "John Doe" );
-define( "RECIPIENT_EMAIL", "mail@mail.com" );
+define( "RECIPIENT_NAME", "RC Driving School" );
+define( "RECIPIENT_EMAIL", "info@rcdriving.com" );
 
 // Read the form values
 $success = false;
@@ -42,3 +42,4 @@ if ( $name && $senderEmail && $message ) {
 }
 
 ?>
+

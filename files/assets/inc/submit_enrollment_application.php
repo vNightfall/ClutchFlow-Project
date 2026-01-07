@@ -38,6 +38,7 @@ $emergency_phone = isset($_POST['emergency_phone']) ? trim($_POST['emergency_pho
 $previous_experience = isset($_POST['previous_experience']) ? trim($_POST['previous_experience']) : '';
 $medical_conditions = isset($_POST['medical_conditions']) ? trim($_POST['medical_conditions']) : '';
 $additional_notes = isset($_POST['additional_notes']) ? trim($_POST['additional_notes']) : '';
+$driving_school_id = isset($_POST['driving_school_id']) ? intval($_POST['driving_school_id']) : 0;
 
 // Validation
 $errors = [];
@@ -101,16 +102,39 @@ $sql = "CREATE TABLE IF NOT EXISTS enrollment_applications (
     previous_experience TEXT,
     medical_conditions TEXT,
     additional_notes TEXT,
+    driving_school_id INT(11) DEFAULT NULL,
     application_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status ENUM('pending', 'approved', 'rejected', 'enrolled') DEFAULT 'pending',
     admin_notes TEXT,
     reviewed_by INT(11),
     reviewed_at TIMESTAMP NULL,
     INDEX idx_user_status (user_id, status),
-    INDEX idx_status (status)
+    INDEX idx_status (status),
+    INDEX idx_driving_school (driving_school_id),
+    FOREIGN KEY (driving_school_id) REFERENCES driving_schools(id) ON DELETE SET NULL
 )";
 
 $conn->query($sql);
+
+// Add driving_school_id column if it doesn't exist (for existing tables)
+$result = $conn->query("SHOW COLUMNS FROM enrollment_applications LIKE 'driving_school_id'");
+if ($result->num_rows == 0) {
+    $conn->query("ALTER TABLE enrollment_applications ADD COLUMN driving_school_id INT(11) DEFAULT NULL AFTER additional_notes");
+    $conn->query("ALTER TABLE enrollment_applications ADD INDEX idx_driving_school (driving_school_id)");
+    // Note: Foreign key constraint may fail if table already has data, so we'll add it conditionally
+    // Check if foreign key already exists
+    $fk_check = $conn->query("SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE 
+                              WHERE TABLE_SCHEMA = DATABASE() 
+                              AND TABLE_NAME = 'enrollment_applications' 
+                              AND CONSTRAINT_NAME = 'fk_driving_school'");
+    if ($fk_check->num_rows == 0) {
+        try {
+            $conn->query("ALTER TABLE enrollment_applications ADD CONSTRAINT fk_driving_school FOREIGN KEY (driving_school_id) REFERENCES driving_schools(id) ON DELETE SET NULL");
+        } catch (Exception $e) {
+            // Foreign key might fail if table has incompatible data - that's okay
+        }
+    }
+}
 
 // Check if user already has a pending application for this course
 $stmt = $conn->prepare("SELECT id FROM enrollment_applications WHERE user_id = ? AND course_name = ? AND status = 'pending'");
@@ -132,14 +156,15 @@ $stmt = $conn->prepare("INSERT INTO enrollment_applications (
     full_name, date_of_birth, phone, address, city, state, zip_code,
     license_number, emergency_contact, emergency_phone,
     previous_experience, medical_conditions, additional_notes,
-    status
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
+    driving_school_id, status
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
 
-$stmt->bind_param("iisdsssssssssssss", 
+$stmt->bind_param("iisdsssssssssssssi", 
     $user_id, $course_id, $course_name, $course_price,
     $full_name, $date_of_birth, $phone, $address, $city, $state, $zip_code,
     $license_number, $emergency_contact, $emergency_phone,
-    $previous_experience, $medical_conditions, $additional_notes
+    $previous_experience, $medical_conditions, $additional_notes,
+    $driving_school_id
 );
 
 if ($stmt->execute()) {

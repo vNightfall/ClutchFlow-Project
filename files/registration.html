@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="layerdrops">
+    <meta name="description" content="ClutchFlow Registration - Complete your enrollment">
+    
+    <title>Registration || ClutchFlow || For Drives & Car</title>
+    
+    <link rel="shortcut icon" href="assets/images/favicons/apple-touch-icon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Urbanist:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/vendors/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-select/bootstrap-select.min.css">
+    <link rel="stylesheet" href="assets/vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/clutchflow.css">
+    
+    <style>
+        .custom-cursor__cursor,
+        .custom-cursor__cursor-two {
+            display: none;
+        }
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Manrope', sans-serif;
+        }
+        .registration-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .terms-box {
+            background: white;
+            border: 3px solid #dc3545;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .terms-title {
+            color: #dc3545;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .terms-subtitle {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .terms-section {
+            margin-bottom: 25px;
+        }
+        .terms-section h4 {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .terms-section ol {
+            padding-left: 25px;
+        }
+        .terms-section li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .accept-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+        }
+        .accept-btn:hover {
+            background: #c82333;
+        }
+        .registration-form-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .form-group label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+        .form-control, .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 10px 15px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #FF6B35;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .radio-group label {
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .order-summary table {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .order-summary th {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+        .order-summary td {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .total-row {
+            font-weight: 700;
+            font-size: 18px;
+            color: #FF6B35;
+        }
+        .payment-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+        .payment-option {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background: #218838;
+        }
+        .reminder-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .reminder-box h5 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .reminder-box ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+        .reminder-box li {
+            color: #856404;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body class="custom-cursor">
+    <!-- Custom Cursor -->
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+    <!-- Preloader Start-->
+    <div class="preloader">
+        <div class="preloader__image" style="background-image: url(assets/images/loader.png);"></div>
+    </div>
+    <!-- Preloader End-->
+
+    <div class="page-wrapper">
+        <!-- Header Start-->
+        <header class="main-header sticky-header sticky-header--normal">
+            <div class="container-fluid">
+                <div class="main-header__inner">
+                    <div class="main-header__logo">
+                        <a href="index.html">
+                            <img src="assets/images/clutchflow_logo2.png" alt="ClutchFlow" width="100">
+                        </a>
+                    </div>
+                    <nav class="main-header__nav main-menu">
+                        <ul class="main-menu__list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="course.html">Courses</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        <!-- Header End-->
+
+        <div class="registration-container">
+            <!-- Terms and Conditions Section -->
+            <div id="termsSection" class="terms-box">
+                <h2 class="terms-title">IMPORTANT! PLEASE READ!</h2>
+                <p class="terms-subtitle">(Scroll Down to Accept)</p>
+                
+                <div class="terms-section">
+                    <p><strong>NOTE: ONLY BANK DEPOSIT or ONLINE TRANSFER TRANSACTIONS ARE REQUIRED TO UPLOAD THEIR PROOF OF PAYMENT. YOU MAY DO THIS BY LOGGING IN TO YOUR CLUTCHFLOW ACCOUNT THEN GO TO MY ACCOUNT, > ORDERS > UPLOAD FILES.</strong></p>
+                </div>
+                
+                <div class="terms-section">
+                    <h4>GENERAL COMPANY POLICY FOR STUDENTS</h4>
+                    <ol>
+                        <li>Students must present their student permit/license, ClutchFlow ID, and proper attire (no sleeveless shirts for males, short pants, slippers, sandals) during hands-on driving sessions.</li>
+                        <li>All fees must be settled before the first hands-on driving schedule or promo validity period begins.</li>
+                        <li>Students must arrive 15 minutes before their scheduled hands-on driving session, except for executive course students.</li>
+                        <li>Students must observe "Engine On, Cellphone Off" policy during all driving sessions.</li>
+                        <li>No smoking inside the training vehicle. Intoxicated students are not allowed to participate in any training activities.</li>
+                        <li>For cancellation, students must call the registrar at least 48 hours prior to their scheduled session. Absence without prior notice will be counted.</li>
+                        <li>Free car accident insurance is provided for ClutchFlow students only. Chaperones are not allowed in the training vehicle or lecture room.</li>
+                        <li>The company reserves the right to cancel hands-on driving sessions due to irresponsible student behavior.</li>
+                        <li>Courses and fees are subject to change without prior notice.</li>
+                        <li>Registration is non-transferable and valid for 60 days upon enrollment.</li>
+                        <li>For security reasons, students should not bring firearms, deadly weapons, valuable belongings, or jewelry. The company is not liable for lost belongings.</li>
+                    </ol>
+                </div>
+                
+                <div class="terms-section">
+                    <p><strong>Note:</strong> This Terms and Conditions is also available at <a href="#" target="_blank">https://clutchflow.com/terms-of-service</a> and will also be sent to your email once your enrollment has been completed.</p>
+                </div>
+                
+                <button type="button" class="accept-btn" id="acceptTermsBtn">I Accept the Terms & Conditions</button>
+            </div>
+
+            <!-- Registration Form Section (Hidden Initially) -->
+            <div id="registrationFormSection" style="display: none;">
+                <form id="registrationForm" class="registration-form-container">
+                    <div class="row">
+                        <!-- Left Column - Registration Details -->
+                        <div class="col-lg-7">
+                            <h3 class="form-section-title">Registration Details</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">First name</label>
+                                        <input type="text" class="form-control" name="first_name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label>Middle name</label>
+                                        <input type="text" class="form-control" name="middle_name">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Last name</label>
+                                        <input type="text" class="form-control" name="last_name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Mobile Number</label>
+                                        <input type="tel" class="form-control" name="mobile" id="mobileNumber" maxlength="11" pattern="[0-9]{11}" placeholder="11 digits only" required>
+                                        <small class="form-text text-muted">Enter 11 digits (numbers only)</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Email address</label>
+                                        <input type="email" class="form-control" name="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Date of Birth</label>
+                                        <input type="date" class="form-control" name="dob" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Place of Birth</label>
+                                        <input type="text" class="form-control" name="place_of_birth" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Age</label>
+                                        <input type="number" class="form-control" name="age" min="16" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Nationality</label>
+                                        <input type="text" class="form-control" name="nationality" value="Filipino" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Marital Status</label>
+                                        <div class="radio-group">
+                                            <label><input type="radio" name="marital_status" value="Single" required> Single</label>
+                                            <label><input type="radio" name="marital_status" value="Married"> Married</label>
+                                            <label><input type="radio" name="marital_status" value="Widowed"> Widowed</label>
+                                            <label><input type="radio" name="marital_status" value="Divorced"> Divorced</label>
+                                            <label><input type="radio" name="marital_status" value="Separated"> Separated</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label class="required">Sex</label>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="sex" value="Male" required> Male</label>
+                                        <label><input type="radio" name="sex" value="Female"> Female</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label>Occupation (optional)</label>
+                                    <input type="text" class="form-control" name="occupation">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label class="required">Street address</label>
+                                    <input type="text" class="form-control" name="street_address" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label>Apartment, suite, unit, etc. (optional)</label>
+                                    <input type="text" class="form-control" name="apartment">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Town / City</label>
+                                        <input type="text" class="form-control" name="city" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">State / Country</label>
+                                        <select class="form-select" name="state" required>
+                                            <option value="">Select region...</option>
+                                            <option value="NCR">NCR</option>
+                                            <option value="Region I">Region I</option>
+                                            <option value="Region II">Region II</option>
+                                            <option value="Region III">Region III</option>
+                                            <option value="Region IV-A">Region IV-A</option>
+                                            <option value="Region IV-B">Region IV-B</option>
+                                            <option value="Region V">Region V</option>
+                                            <option value="Region VI">Region VI</option>
+                                            <option value="Region VII">Region VII</option>
+                                            <option value="Region VIII">Region VIII</option>
+                                            <option value="Region IX">Region IX</option>
+                                            <option value="Region X">Region X</option>
+                                            <option value="Region XI">Region XI</option>
+                                            <option value="Region XII">Region XII</option>
+                                            <option value="CAR">CAR</option>
+                                            <option value="CARAGA">CARAGA</option>
+                                            <option value="BARMM">BARMM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Zipcode / PO Box</label>
+                                        <input type="text" class="form-control" name="zipcode" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Country</label>
+                                        <input type="text" class="form-control" name="country" value="Philippines" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label>Company Name (optional)</label>
+                                        <input type="text" class="form-control" name="company_name">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label>Company Tel (optional)</label>
+                                        <input type="tel" class="form-control" name="company_tel">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Create account password</label>
+                                        <input type="password" class="form-control" name="password" id="password" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Confirm Password</label>
+                                        <input type="password" class="form-control" name="confirm_password" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Preferred Branch -->
+                            <h4 class="form-section-title" style="margin-top: 30px;">Preferred Branch</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Region</label>
+                                        <select class="form-select" name="preferred_region" id="preferredRegion" required>
+                                            <option value="">Select Region</option>
+                                            <option value="NCR">NCR</option>
+                                            <option value="Region I">Region I</option>
+                                            <option value="Region II">Region II</option>
+                                            <option value="Region III">Region III</option>
+                                            <option value="Region IV-A">Region IV-A</option>
+                                            <option value="Region IV-B">Region IV-B</option>
+                                            <option value="Region V">Region V</option>
+                                            <option value="Region VI">Region VI</option>
+                                            <option value="Region VII">Region VII</option>
+                                            <option value="Region VIII">Region VIII</option>
+                                            <option value="Region IX">Region IX</option>
+                                            <option value="Region X">Region X</option>
+                                            <option value="Region XI">Region XI</option>
+                                            <option value="Region XII">Region XII</option>
+                                            <option value="CAR">CAR</option>
+                                            <option value="CARAGA">CARAGA</option>
+                                            <option value="BARMM">BARMM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="required">Branch</label>
+                                        <select class="form-select" name="preferred_branch" id="preferredBranch" required>
+                                            <option value="">Select Branch</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Information -->
+                            <h4 class="form-section-title" style="margin-top: 30px;">Additional Information</h4>
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label class="required">Name of Emergency Contact</label>
+                                    <input type="text" class="form-control" name="emergency_contact_name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label class="required">Emergency Contact Tel</label>
+                                    <input type="tel" class="form-control" name="emergency_contact_tel" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label>Notes (e.g. special requests)</label>
+                                    <textarea class="form-control" name="notes" rows="4" placeholder="Please enter any special notes for your enrollment"></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Reminders -->
+                            <div class="reminder-box">
+                                <h5>Please be reminded of the following before registration:</h5>
+                                <ul>
+                                    <li>Aspiring students must be able to read and write in Filipino or English;</li>
+                                    <li>Students must be fully vaccinated and should bring their vaccination card during their scheduled driving lessons;</li>
+                                    <li>Course schedule is on a first-come, first-serve basis and will be confirmed upon completion of registration.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label>How did you hear about us?</label>
+                                    <select class="form-select" name="information_source">
+                                        <option value="">Select an information source</option>
+                                        <option value="Social Media">Social Media</option>
+                                        <option value="Friend/Relative">Friend/Relative</option>
+                                        <option value="Advertisement">Advertisement</option>
+                                        <option value="Website">Website</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column - Order Summary -->
+                        <div class="col-lg-5">
+                            <div class="order-summary">
+                                <h4 class="form-section-title">Your Order</h4>
+                                <div id="orderSummaryContent">
+                                    <!-- Order summary will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Options -->
+                            <div class="payment-section">
+                                <h4 class="form-section-title">Payment Options</h4>
+                                
+                                <div class="payment-option">
+                                    <label>
+                                        <input type="radio" name="payment_method" value="gcash" checked required>
+                                        <strong>GCash (ClutchFlow Driving School)</strong>
+                                    </label>
+                                    <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                                        You will pay using <strong>GCash</strong>. Merchant name: <strong>ClutchFlow Driving School</strong>.<br>
+                                        After submitting this form, you will receive a reference number for your GCash payment.
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-3" style="margin-top: 20px;">
+                                    <label>
+                                        <input type="checkbox" name="agree_terms" required>
+                                        I have read and agree to the website <a href="#" target="_blank">terms and conditions</a>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="submit-btn">Place Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendors/jquery/jquery-3.7.0.min.js"></script>
+    <script src="assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/clutchflow.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Load cart and school data from sessionStorage
+            var cartData = JSON.parse(sessionStorage.getItem('checkoutCart') || '[]');
+            var schoolData = JSON.parse(sessionStorage.getItem('checkoutSchool') || '{}');
+            
+            // Mobile Number Validation - Only allow numbers and limit to 11 digits
+            $('#mobileNumber').on('input', function() {
+                // Remove any non-numeric characters
+                var value = $(this).val().replace(/[^0-9]/g, '');
+                // Limit to 11 digits
+                if (value.length > 11) {
+                    value = value.substring(0, 11);
+                }
+                $(this).val(value);
+            });
+            
+            // Prevent non-numeric characters on keypress
+            $('#mobileNumber').on('keypress', function(e) {
+                // Allow: backspace, delete, tab, escape, enter, and numbers
+                if ([46, 8, 9, 27, 13, 110, 190].indexOf(e.keyCode) !== -1 ||
+                    // Allow: Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X
+                    (e.keyCode === 65 && e.ctrlKey === true) ||
+                    (e.keyCode === 67 && e.ctrlKey === true) ||
+                    (e.keyCode === 86 && e.ctrlKey === true) ||
+                    (e.keyCode === 88 && e.ctrlKey === true) ||
+                    // Allow: home, end, left, right
+                    (e.keyCode >= 35 && e.keyCode <= 39)) {
+                    return;
+                }
+                // Ensure that it is a number and stop the keypress
+                if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Accept Terms Button
+            $('#acceptTermsBtn').on('click', function() {
+                $('#termsSection').slideUp(300, function() {
+                    $('#registrationFormSection').slideDown(300);
+                    populateOrderSummary(cartData, schoolData);
+                    populateSchoolInfo(schoolData);
+                });
+            });
+            
+            // Populate Order Summary
+            function populateOrderSummary(cart, school) {
+                var html = '<table>';
+                html += '<thead><tr><th>Product</th><th style="text-align: right;">Subtotal</th></tr></thead>';
+                html += '<tbody>';
+                
+                var total = 0;
+                cart.forEach(function(item) {
+                    var price = parseFloat(item.price) || 0;
+                    total += price;
+                    html += '<tr>';
+                    html += '<td>' + item.name + ' x 1<br>';
+                    if (school.name) {
+                        html += '<small style="color: #666;">Branch: ' + school.name + '</small><br>';
+                    }
+                    if (item.session_hours) {
+                        html += '<small style="color: #666;">Session: ' + item.session_hours + '</small>';
+                    }
+                    html += '</td>';
+                    html += '<td style="text-align: right;">₱' + price.toFixed(2) + '</td>';
+                    html += '</tr>';
+                });
+                
+                html += '</tbody>';
+                html += '<tfoot>';
+                html += '<tr><td><strong>Subtotal</strong></td><td style="text-align: right;"><strong>₱' + total.toFixed(2) + '</strong></td></tr>';
+                html += '<tr class="total-row"><td><strong>Total</strong></td><td style="text-align: right;"><strong>₱' + total.toFixed(2) + '</strong></td></tr>';
+                html += '</tfoot>';
+                html += '</table>';
+                
+                $('#orderSummaryContent').html(html);
+            }
+            
+            // Populate School Info
+            function populateSchoolInfo(school) {
+                if (school.name) {
+                    // Auto-fill preferred branch if available
+                    $('#preferredBranch').append('<option value="' + school.name + '" selected>' + school.name + '</option>');
+                }
+            }
+            
+            // Form Validation
+            $('#registrationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate mobile number - must be exactly 11 digits
+                var mobileNumber = $('#mobileNumber').val();
+                if (mobileNumber.length !== 11 || !/^[0-9]{11}$/.test(mobileNumber)) {
+                    alert('Mobile number must be exactly 11 digits (numbers only).');
+                    $('#mobileNumber').focus();
+                    return;
+                }
+                
+                // Validate password match
+                var password = $('#password').val();
+                var confirmPassword = $('input[name="confirm_password"]').val();
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                // Ensure GCash is selected
+                var paymentMethod = $('input[name="payment_method"]:checked').val();
+                if (paymentMethod !== 'gcash') {
+                    alert('Please select GCash as your payment method.');
+                    return;
+                }
+                
+                // Collect form data
+                var formData = {
+                    ...Object.fromEntries(new FormData(this)),
+                    cart: cartData,
+                    school: schoolData
+                };
+                
+                // Call GCash payment API (stub)
+                $.ajax({
+                    url: 'assets/inc/gcash_payment.php',
+                    type: 'POST',
+                    data: { registration: JSON.stringify(formData) },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            alert(
+                                'GCash payment initialized.\n\n' +
+                                'Merchant: ' + response.merchant_name + '\n' +
+                                'Reference: ' + response.reference + '\n' +
+                                'Amount: ₱' + parseFloat(response.amount).toFixed(2) + '\n\n' +
+                                'Please complete your payment via GCash using this reference.'
+                            );
+                            
+                            // Clear session storage
+                            sessionStorage.removeItem('checkoutCart');
+                            sessionStorage.removeItem('checkoutSchool');
+                            
+                            // Redirect to login or dashboard
+                            window.location.href = 'login.html';
+                        } else {
+                            alert('Payment failed: ' + (response.message || 'Unknown error'));
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred while initializing GCash payment. Please try again later.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
